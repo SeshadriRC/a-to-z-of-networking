@@ -165,6 +165,85 @@ Host bits: 32 - 12 = 20
 Number of addresses: 2^20 = 1,048,576
 Subnet mask: 255.240.0.0
 Range: 172.16.0.0 to 172.31.255.255
+
+Good example 👍 Let’s calculate it cleanly and logically.
+
+---
+
+## Given
+
+```
+IP: 172.16.0.0/12
+```
+
+* **Network bits** = 12
+* **Host bits** = 32 − 12 = 20
+
+---
+
+## Step 1: Write 12 network bits in binary
+
+Subnet mask = **12 ones**, then **zeros**
+
+```
+11111111.11110000.00000000.00000000
+```
+
+Breakdown:
+
+* First octet: 8 bits → `11111111` = **255**
+* Second octet: remaining 4 bits → `11110000` = **240**
+* Remaining octets → **0**
+
+---
+
+## Step 2: Convert to decimal
+
+```
+11111111 = 255
+11110000 = 240
+00000000 = 0
+00000000 = 0
+```
+
+---
+
+## ✅ Final Subnet Mask
+
+```
+255.240.0.0
+```
+
+---
+
+## Quick sanity check (important)
+
+* `/12` → **255.240.0.0** ✅
+* `/16` → 255.255.0.0
+* `/8`  → 255.0.0.0
+
+---
+
+## Extra clarity (range insight)
+
+With `172.16.0.0/12`:
+
+* Network range starts at **172.16.0.0**
+* Ends at **172.31.255.255**
+* Total addresses = **1,048,576**
+
+---
+
+### One-liner for interviews 💡
+
+> **A /12 subnet mask is 255.240.0.0, meaning the first 12 bits represent the network.**
+
+If you want, I can next show:
+
+* **How to derive this without binary**
+* **Why 172.16.0.0–172.31.255.255 is private**
+* **Subnetting this /12 into smaller networks** 😄
+
 ```
 
 **Example 3**: `192.168.1.0/26`
